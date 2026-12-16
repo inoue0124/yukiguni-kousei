@@ -137,6 +137,6 @@ addEventListener('hashchange',show);show();requestAnimationFrame(()=>scrollTo(0,
   p=new YT.Player('yt',{videoId:x.v,playerVars:{start:x.t,autoplay:1,playsinline:1,rel:0},events:{onReady(){ready=true;if(want.v===cur&&want.t===x.t)p.playVideo();else go(want)}}});
  }));
  box.querySelector('button').onclick=()=>{if(ready)p.pauseVideo();box.hidden=true;document.body.classList.remove('play');rows.forEach(x=>x.li.classList.remove('on'))};
- setInterval(()=>{if(!ready||box.hidden)return;const t=p.getCurrentTime()+.3;let on=null;for(const x of rows)if(x.v===cur&&x.t<=t)on=x;rows.forEach(x=>x.li.classList.toggle('on',x===on))},400);
+ setInterval(()=>{if(!ready||box.hidden)return;const t=p.getCurrentTime()+.3;let on=null;for(const x of rows)if(x.v===cur&&x.t<=t)on=x;rows.forEach(x=>x.li.classList.toggle('on',x===on))},400);}
 </script>
 </body></html>
